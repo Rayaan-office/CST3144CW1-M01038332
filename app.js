@@ -5,7 +5,7 @@ let webStore = new Vue({
         courses: courses,
         cart: [],
         showCourses: true,
-        sortBy: 'subject',
+        sortBy: 'topic',
         sortOrder: 'ascending',
         order: {
             name: '',
@@ -16,11 +16,11 @@ let webStore = new Vue({
         addToCart(course) {
             if (this.canAddToCart(course)) {
                 this.cart.push(course.id);
-                course.spaces--;
+                course.space--;
             }
         },
         canAddToCart(course) {
-            return course.spaces > 0;
+            return course.space > 0;
         },
         showCart() {
             this.showCourses = this.showCourses ? false : true;
@@ -46,7 +46,7 @@ let webStore = new Vue({
                 }
             }
             this.cart = newCart;
-            course.spaces++;
+            course.space++;
             // Go back to the lessons page once the cart is empty
             if (this.cart.length === 0) {
                 this.showCourses = true;
