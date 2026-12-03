@@ -19,7 +19,7 @@
             <div v-if="showCourses">
                 <p>
                     <strong>Search:</strong>
-                    <input v-model="searchText" placeholder="Subject, location, price or spaces">
+                    <input v-model="searchText" v-on:input="searchLessons" placeholder="Subject, location, price or spaces">
                 </p>
                 <p>
                     <strong>Sort by:</strong>

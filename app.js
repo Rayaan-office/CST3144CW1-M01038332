@@ -9,6 +9,7 @@ let webStore = new Vue({
         sortBy: 'topic',
         sortOrder: 'ascending',
         searchText: '',
+        searchResults: [],
         order: {
             name: '',
             phone: '+971'
@@ -120,6 +121,17 @@ let webStore = new Vue({
                     });
                 }
             }
+        },
+        searchLessons() {
+            // The back end does the search; encodeURIComponent makes spaces and symbols safe in the URL
+            fetch(this.serverURL + '/search?q=' + encodeURIComponent(this.searchText))
+            .then(response => response.json())
+            .then(responseJSON => {
+                this.searchResults = responseJSON;
+            })
+            .catch((error) => {
+                alert('Search failed: ' + error);
+            });
         }
     },
     computed: {
@@ -128,6 +140,18 @@ let webStore = new Vue({
         },
         sortedCourses() {
             let coursesArray = this.courses.slice(0);
+            // When searching, only keep the lessons the back end sent back.
+            // We keep our own copy of each lesson, because its spaces already count the cart.
+            if (this.searchText !== '') {
+                coursesArray = [];
+                for (let i = 0; i < this.courses.length; i++) {
+                    for (let j = 0; j < this.searchResults.length; j++) {
+                        if (this.courses[i].id === this.searchResults[j].id) {
+                            coursesArray.push(this.courses[i]);
+                        }
+                    }
+                }
+            }
             // Save these first, because "this" doesn't mean the Vue app inside compare
             let sortBy = this.sortBy;
             let sortOrder = this.sortOrder;
