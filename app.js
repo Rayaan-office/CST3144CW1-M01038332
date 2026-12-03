@@ -85,11 +85,35 @@ let webStore = new Vue({
 
             .then(response => response.json())
             .then(responseJSON => {
+                this.updateSpaces();
                 alert('Order submitted! Thank you, ' + this.order.name + '.');
             })
             .catch((error) => {
                 alert('Order failed: ' + error);
             });
+        },
+        updateSpaces() {
+            // Send one PUT for each lesson in the cart, with its new number of spaces
+            for (let i = 0; i < this.courses.length; i++) {
+                let course = this.courses[i];
+                if (this.cartCount(course.id) > 0) {
+                    fetch(this.serverURL + '/lessons/' + course.id, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ space: course.space }),
+                    })
+
+                    .then(response => response.json())
+                    .then(responseJSON => {
+                        console.log(course.topic + ' spaces updated: ' + responseJSON.msg);
+                    })
+                    .catch((error) => {
+                        alert('Spaces update failed: ' + error);
+                    });
+                }
+            }
         }
     },
     computed: {
