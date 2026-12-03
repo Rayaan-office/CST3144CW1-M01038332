@@ -33,7 +33,7 @@
                 <div v-for="course in sortedCourses" :key="course.id">
                     <h2 v-text="course.topic"></h2>
                     <figure>
-                        <img :src="course.image" :alt="course.topic" width="200px" height="200px">
+                        <img :src="serverURL + '/' + course.image" :alt="course.topic" width="200px" height="200px">
                     </figure>
                     <p v-html="course.description"></p>
                     <p>Location: {{course.location}}</p>
@@ -53,7 +53,7 @@
                     <div v-if="cartCount(course.id) > 0">
                         <h3 v-text="course.topic"></h3>
                         <figure>
-                            <img :src="course.image" :alt="course.topic" width="100px" height="100px">
+                            <img :src="serverURL + '/' + course.image" :alt="course.topic" width="100px" height="100px">
                         </figure>
                         <p>Location: {{course.location}}</p>
                         <p>Price: AED {{course.price}}</p>
