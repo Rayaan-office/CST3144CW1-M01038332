@@ -10,6 +10,7 @@ let webStore = new Vue({
         sortOrder: 'ascending',
         searchText: '',
         searchResults: [],
+        teachers: [],
         order: {
             name: '',
             phone: '+971'
@@ -181,3 +182,9 @@ fetch(webStore.serverURL + '/lessons')
     webStore.courses = responseJSON;
 });
 
+// Load the teachers from the back end when the page opens
+fetch(webStore.serverURL + '/teachers')
+.then(response => response.json())
+.then(responseJSON => {
+    webStore.teachers = responseJSON;
+});
