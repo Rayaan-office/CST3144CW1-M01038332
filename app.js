@@ -87,6 +87,11 @@ let webStore = new Vue({
             .then(responseJSON => {
                 this.updateSpaces();
                 alert('Order submitted! Thank you, ' + this.order.name + '.');
+                // Empty the cart and form, then go back to the lessons page
+                this.cart = [];
+                this.order.name = '';
+                this.order.phone = '+971';
+                this.showCourses = true;
             })
             .catch((error) => {
                 alert('Order failed: ' + error);
