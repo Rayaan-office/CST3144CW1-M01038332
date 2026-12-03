@@ -12,6 +12,7 @@ let webStore = new Vue({
         searchResults: [],
         teachers: [],
         selectedTeacher: '',
+        teacherLessons: [],
         order: {
             name: '',
             phone: '+971'
@@ -121,6 +122,20 @@ let webStore = new Vue({
             .catch((error) => {
                 alert('Search failed: ' + error);
             });
+        },
+        showTeacherLessons() {
+            // "All teachers" has no ID, so there is nothing to fetch
+            if (this.selectedTeacher === '') {
+                return;
+            }
+            fetch(this.serverURL + '/teachers/' + this.selectedTeacher + '/lessons')
+            .then(response => response.json())
+            .then(responseJSON => {
+                this.teacherLessons = responseJSON;
+            })
+            .catch((error) => {
+                alert('Loading teacher lessons failed: ' + error);
+            });
         }
     },
     computed: {
@@ -140,6 +155,18 @@ let webStore = new Vue({
                         }
                     }
                 }
+            }
+            // When a teacher is chosen, only keep the lessons the back end says they teach
+            if (this.selectedTeacher !== '') {
+                let teacherArray = [];
+                for (let i = 0; i < coursesArray.length; i++) {
+                    for (let j = 0; j < this.teacherLessons.length; j++) {
+                        if (coursesArray[i].id === this.teacherLessons[j].id) {
+                            teacherArray.push(coursesArray[i]);
+                        }
+                    }
+                }
+                coursesArray = teacherArray;
             }
             // Save these first, because "this" doesn't mean the Vue app inside compare
             let sortBy = this.sortBy;

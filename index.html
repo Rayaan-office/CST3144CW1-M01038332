@@ -23,7 +23,7 @@
                 </p>
                 <p>
                     <strong>Teacher:</strong>
-                    <select v-model="selectedTeacher">
+                    <select v-model="selectedTeacher" v-on:change="showTeacherLessons">
                         <option value="">All teachers</option>
                         <option v-for="teacher in teachers" :value="teacher.id">{{teacher.name}}</option>
                     </select>
