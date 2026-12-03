@@ -8,6 +8,7 @@ let webStore = new Vue({
         showCourses: true,
         sortBy: 'topic',
         sortOrder: 'ascending',
+        searchText: '',
         order: {
             name: '',
             phone: '+971'

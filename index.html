@@ -18,6 +18,10 @@
 
             <div v-if="showCourses">
                 <p>
+                    <strong>Search:</strong>
+                    <input v-model="searchText" placeholder="Subject, location, price or spaces">
+                </p>
+                <p>
                     <strong>Sort by:</strong>
                     <select v-model="sortBy">
                         <option value="topic">Subject</option>
