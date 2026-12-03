@@ -15,19 +15,6 @@ let webStore = new Vue({
             phone: '+971'
         }
     },
-    created: function () {
-        // Save this first, because "this" doesn't mean the Vue app inside the fetch functions
-        let app = this;
-        fetch(this.serverURL + '/lessons').then(
-            function (response) {
-                response.json().then(
-                    function (json) {
-                        app.courses = json;
-                    }
-                );
-            }
-        );
-    },
     methods: {
         addToCart(course) {
             if (this.canAddToCart(course)) {
@@ -186,3 +173,11 @@ let webStore = new Vue({
         }
     }
 });
+
+// Load the lessons from the back end when the page opens
+fetch(webStore.serverURL + '/lessons')
+.then(response => response.json())
+.then(responseJSON => {
+    webStore.courses = responseJSON;
+});
+
