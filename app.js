@@ -67,7 +67,29 @@ let webStore = new Vue({
             }
         },
         submitForm() {
-            alert('Order submitted! Thank you, ' + this.order.name + '.');
+            // One lesson ID per space booked, e.g. [1001, 1001, 1003] is 3 spaces
+            const newOrder = {
+                name: this.order.name,
+                phone: this.order.phone,
+                lessonIDs: this.cart,
+                space: this.cart.length
+            };
+
+            fetch(this.serverURL + '/orders', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(newOrder),
+            })
+
+            .then(response => response.json())
+            .then(responseJSON => {
+                alert('Order submitted! Thank you, ' + this.order.name + '.');
+            })
+            .catch((error) => {
+                alert('Order failed: ' + error);
+            });
         }
     },
     computed: {
