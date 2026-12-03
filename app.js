@@ -3,7 +3,7 @@ let webStore = new Vue({
     data: {
         site_name: 'After School Classes',
         serverURL: 'http://localhost:3000',
-        courses: courses,
+        courses: [],
         cart: [],
         showCourses: true,
         sortBy: 'topic',
@@ -12,6 +12,19 @@ let webStore = new Vue({
             name: '',
             phone: '+971'
         }
+    },
+    created: function () {
+        // Save this first, because "this" doesn't mean the Vue app inside the fetch functions
+        let app = this;
+        fetch(this.serverURL + '/lessons').then(
+            function (response) {
+                response.json().then(
+                    function (json) {
+                        app.courses = json;
+                    }
+                );
+            }
+        );
     },
     methods: {
         addToCart(course) {
