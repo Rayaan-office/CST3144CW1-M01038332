@@ -11,6 +11,7 @@ let webStore = new Vue({
         searchText: '',
         searchResults: [],
         teachers: [],
+        selectedTeacher: '',
         order: {
             name: '',
             phone: '+971'
