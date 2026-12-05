@@ -2,7 +2,7 @@ let webStore = new Vue({
     el: '#app',
     data: {
         site_name: 'After School Classes',
-        serverURL: 'http://localhost:3000',
+        serverURL: 'https://cst3144cw1-backend-m01038332.onrender.com',
         courses: [],
         cart: [],
         showCourses: true,
