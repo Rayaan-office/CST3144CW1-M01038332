@@ -41,7 +41,7 @@ let webStore = new Vue({
             return count;
         },
         removeFromCart(course) {
-            // Build a new cart by removing the particular item and pushing the rest of items in new cart and mapping the new cart back to cart
+            // Build a new cart without one copy of this lesson, then save it as the cart
             let newCart = [];
             let removed = false;
             for (let i = 0; i < this.cart.length; i++) {
@@ -113,7 +113,7 @@ let webStore = new Vue({
             }
         },
         searchLessons() {
-            // The back end does the search; encodeURIComponent makes spaces and symbols safe in the URL
+            // Ask the back end for lessons that match the search text
             fetch(this.serverURL + '/search?q=' + encodeURIComponent(this.searchText))
             .then(response => response.json())
             .then(responseJSON => {
@@ -124,7 +124,7 @@ let webStore = new Vue({
             });
         },
         showTeacherLessons() {
-            // "All teachers" has no ID, so there is nothing to fetch
+            // Stop if "All teachers" is chosen
             if (this.selectedTeacher === '') {
                 return;
             }
@@ -152,8 +152,7 @@ let webStore = new Vue({
         },
         sortedCourses() {
             let coursesArray = this.courses.slice(0);
-            // When searching, only keep the lessons the back end sent back.
-            // We keep our own copy of each lesson, because its spaces already count the cart.
+            // When searching, only keep the lessons the back end sent back
             if (this.searchText !== '') {
                 coursesArray = [];
                 for (let i = 0; i < this.courses.length; i++) {
@@ -176,7 +175,7 @@ let webStore = new Vue({
                 }
                 coursesArray = teacherArray;
             }
-            // Save these first, because "this" doesn't mean the Vue app inside compare
+            // Save the sort options, so they can be used inside the compare function
             let sortBy = this.sortBy;
             let sortOrder = this.sortOrder;
             function compare(a, b) {
