@@ -1,0 +1,540 @@
+/* =========================================================
+   After School Classes – stylesheet
+   Colours: indigo #4f46e5 (main), slate greys for text
+   ========================================================= */
+
+/* ---------- Page ---------- */
+body {
+    margin: 0;
+    font-family: "Inter", Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+h1, h2, h3, p, figure {
+    margin: 0;
+}
+
+/* ---------- Buttons ---------- */
+button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: #4f46e5;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #4338ca;
+}
+
+button:disabled,
+button:disabled:hover {
+    background-color: #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* ---------- Inputs and dropdowns ---------- */
+input,
+select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: white;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Blue ring around the box you are typing in */
+input:focus,
+select:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* ---------- Top navigation bar ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 14px 48px;
+    background-color: white;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #4f46e5;
+    color: white;
+    font-size: 18px;
+}
+
+.logo h1 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* The search box fills the space in the middle of the bar */
+.search {
+    flex: 1;
+    max-width: 560px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    background-color: #f1f5f9;
+    border-radius: 12px;
+    color: #94a3b8;
+}
+
+.search input {
+    padding: 12px 0;
+    border: none;
+    background: none;
+}
+
+.search input:focus {
+    box-shadow: none;
+}
+
+/* Pushes the cart button to the right */
+.cart-button {
+    margin-left: auto;
+}
+
+/* Number of items in the cart */
+.badge {
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background-color: white;
+    color: #4f46e5;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ---------- Banner ---------- */
+.banner {
+    margin: 32px 48px;
+    padding: 48px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #312e81, #4f46e5 60%, #7c3aed);
+    color: white;
+}
+
+.banner h2 {
+    margin-bottom: 10px;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.banner p {
+    font-size: 17px;
+    color: #e0e7ff;
+}
+
+/* ---------- Filters on the left, lessons on the right ---------- */
+.shop {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    margin: 0 48px 48px;
+}
+
+.sidebar {
+    position: sticky;
+    top: 96px;
+    width: 240px;
+    padding: 24px;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.sidebar h3 {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.sidebar h3 .fas {
+    color: #4f46e5;
+}
+
+.sidebar p {
+    margin-bottom: 18px;
+}
+
+/* Small grey labels above the dropdowns and inputs */
+.sidebar strong,
+.checkout strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.products {
+    flex: 1;
+}
+
+.products-heading {
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* ---------- Lesson cards ---------- */
+.lessons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.lesson {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Card lifts up when the mouse is over it */
+.lesson:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+}
+
+/* Coloured tile behind the lesson icon */
+.lesson figure {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 170px;
+    border-radius: 12px;
+    background-color: #eef2ff;
+}
+
+/* Gives the cards different pastel colours, repeating every 5 cards */
+.lesson:nth-child(5n+2) figure { background-color: #fef3c7; }
+.lesson:nth-child(5n+3) figure { background-color: #dcfce7; }
+.lesson:nth-child(5n+4) figure { background-color: #fce7f3; }
+.lesson:nth-child(5n+5) figure { background-color: #e0f2fe; }
+
+.lesson img {
+    width: 80px;
+    height: 80px;
+    opacity: 0.85;
+}
+
+/* Spaces label in the top-left corner of the tile */
+.spaces {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background-color: white;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.spaces .fas {
+    color: #4f46e5;
+}
+
+.lesson-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 6px 4px;
+}
+
+/* Lesson name on the left, price on the right */
+.lesson-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.lesson-title h2 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.price {
+    color: #4f46e5;
+    font-size: 17px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.location {
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.description {
+    margin: 12px 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.stars {
+    margin-bottom: 16px;
+    color: #f59e0b;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+/* Keeps the Add to Cart button at the bottom of every card */
+.lesson button {
+    margin-top: auto;
+    width: 100%;
+}
+
+/* ---------- Cart page ---------- */
+.back-button {
+    margin: 32px 48px 0;
+    padding: 8px 0;
+    background: none;
+    color: #4f46e5;
+}
+
+.back-button:hover {
+    background: none;
+    color: #312e81;
+}
+
+.cart-page {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    margin: 20px 48px 48px;
+}
+
+.cart {
+    flex: 1;
+    padding: 28px;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.cart h2,
+.checkout h2 {
+    margin-bottom: 24px;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.cart-item figure {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    background-color: #eef2ff;
+}
+
+.cart-item img {
+    width: 40px;
+    height: 40px;
+    opacity: 0.85;
+}
+
+.cart-details {
+    flex: 1;
+}
+
+.cart-details h3 {
+    margin-bottom: 6px;
+    font-size: 17px;
+}
+
+.cart-details p {
+    margin-top: 2px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Column titles above the cart items */
+.cart-header {
+    display: flex;
+    gap: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cart-header span:first-child {
+    flex: 1;
+}
+
+/* Fixed widths keep the price, quantity and subtotal lined up with their titles */
+.price-column {
+    width: 100px;
+    text-align: center;
+}
+
+p.price-column {
+    color: #475569;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.quantity-column {
+    width: 130px;
+    text-align: center;
+}
+
+.total-column {
+    width: 100px;
+    text-align: right;
+}
+
+p.total-column {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+/* Quantity box: minus button, number, plus button */
+.quantity {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-weight: 700;
+}
+
+.quantity button {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 8px;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-size: 12px;
+}
+
+.quantity button:hover {
+    background-color: #e0e7ff;
+    color: #4f46e5;
+}
+
+.quantity button:disabled {
+    background-color: #f8fafc;
+    color: #cbd5e1;
+}
+
+/* ---------- Checkout ---------- */
+.checkout {
+    position: sticky;
+    top: 96px;
+    width: 360px;
+    padding: 28px;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.checkout p {
+    margin-bottom: 18px;
+}
+
+/* Grey box that fills in as the user types (v-model) */
+.order-summary {
+    margin: 6px 0 20px;
+    padding: 18px;
+    border-radius: 12px;
+    background-color: #f8fafc;
+}
+
+.order-summary h3 {
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+/* Label on the left, value on the right */
+.checkout .order-summary p {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.order-summary p span:last-child {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.checkout .order-summary .order-total {
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.checkout-button {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+}
+
+.error {
+    margin-top: -10px;
+    color: #dc2626;
+    font-size: 13px;
+}
