@@ -142,6 +142,14 @@ let webStore = new Vue({
         cartItemCount: function () {
             return this.cart.length || "";
         },
+        cartTotal() {
+            // Add up price × quantity for every lesson
+            let total = 0;
+            for (let i = 0; i < this.courses.length; i++) {
+                total = total + this.courses[i].price * this.cartCount(this.courses[i].id);
+            }
+            return total;
+        },
         sortedCourses() {
             let coursesArray = this.courses.slice(0);
             // When searching, only keep the lessons the back end sent back.

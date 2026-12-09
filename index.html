@@ -155,6 +155,13 @@
                         <p class="error" v-if="order.phone !== '+971' && !validPhone">
                             Phone must be a UAE mobile number, e.g. +971501234567.
                         </p>
+                        <div class="order-summary">
+                            <h3>Order summary</h3>
+                            <p><span>Name</span> <span>{{order.name || '—'}}</span></p>
+                            <p><span>Phone</span> <span>{{order.phone}}</span></p>
+                            <p><span>Lessons</span> <span>{{cart.length}}</span></p>
+                            <p class="order-total"><span>Total</span> <span>AED {{cartTotal}}</span></p>
+                        </div>
                         <button class="checkout-button" v-on:click="submitForm" :disabled="!canCheckout">
                             <span class="fas fa-lock"></span> Checkout
                         </button>
